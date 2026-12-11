@@ -1,6 +1,6 @@
 package com.serilum.deathbackup.util;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import net.minecraft.server.level.ServerLevel;
 
 import java.io.File;

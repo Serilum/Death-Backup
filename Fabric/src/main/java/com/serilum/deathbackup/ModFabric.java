@@ -1,7 +1,7 @@
 package com.serilum.deathbackup;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.deathbackup.cmds.CommandDeathBackup;
 import com.serilum.deathbackup.events.DeathBackupEvent;
 import com.serilum.deathbackup.util.Reference;

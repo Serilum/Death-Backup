@@ -1,8 +1,8 @@
 package com.serilum.deathbackup.events;
 
-import com.natamus.collective.functions.DateFunctions;
-import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.collective.functions.PlayerFunctions;
+import com.serilum.collective.functions.DateFunctions;
+import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.PlayerFunctions;
 import com.serilum.deathbackup.config.ConfigHandler;
 import com.serilum.deathbackup.util.Util;
 import net.minecraft.ChatFormatting;

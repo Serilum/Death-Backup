@@ -2,16 +2,16 @@ package com.serilum.deathbackup.cmds;
 import com.serilum.deathbackup.util.Reference;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.natamus.collective.functions.DateFunctions;
-import com.natamus.collective.functions.PlayerFunctions;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.DateFunctions;
+import com.serilum.collective.functions.PlayerFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.deathbackup.util.Util;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -20,7 +20,7 @@ import java.util.List;
 
 public class CommandDeathBackup {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-		dispatcher.register(Commands.literal("deathbackup").requires((iCommandSender) -> iCommandSender.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+		dispatcher.register(Commands.literal("deathbackup").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
 			.executes((command) -> {
 				CommandSourceStack source = command.getSource();
 				MessageFunctions.sendTranslatableMessage(source, "collective.shared.message.usage", ChatFormatting.DARK_GREEN, Reference.NAME);
@@ -71,7 +71,7 @@ public class CommandDeathBackup {
 				return 1;
 			}))
 			.then(Commands.literal("load")
-			.then(Commands.argument("backup_index", IntegerArgumentType.integer())
+			.then(Commands.argument("backup_index", IntegerArgument.integer())
 			.executes((command) -> {
 				CommandSourceStack source = command.getSource();
 				Player player;
@@ -99,7 +99,7 @@ public class CommandDeathBackup {
 				
 				List<String> backups = Util.getListOfBackups(serverworld, playername);
 				
-				int amount = IntegerArgumentType.getInteger(command, "backup_index");
+				int amount = IntegerArgument.getInteger(command, "backup_index");
 				if (amount < 0 || amount >= backups.size()) {
 					MessageFunctions.sendTranslatableMessage(source, "collective.deathbackup.message.indexinvalid", ChatFormatting.RED, amount);
 					return 0;
