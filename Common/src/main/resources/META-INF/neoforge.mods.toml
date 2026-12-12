@@ -6,7 +6,7 @@ iconFile="icon.png"
 
 [[mods]]
 modId="deathbackup"
-version="3.7"
+version="4.0"
 displayName="Death Backup"
 displayURL="https://serilum.com/mod/death-backup"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.deathbackup]]
     modId="collective"
     type="required"
-    versionRange="[8.92,)"
+    versionRange="[8.95,)"
     ordering="NONE"
     side="BOTH"
 
