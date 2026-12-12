@@ -12,6 +12,7 @@ public class ConfigHandler extends DuskConfig {
 
 	@Entry public static boolean sendBackupReminderMessageToThoseWithAccessOnDeath = true;
 	@Entry public static String backupReminderMessage = "A backup of your inventory before your death has been created and can be loaded with '/deathbackup load 0'.";
+	@Entry public static boolean backupsCanOnlyBeLoadedOnce = false;
 
 	public static void initConfig() {
 		configMetaData.put("sendBackupReminderMessageToThoseWithAccessOnDeath", Arrays.asList(
@@ -19,6 +20,9 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("backupReminderMessage", Arrays.asList(
 			"The message sent to players with cheat-access when 'sendBackupReminderMessageToThoseWithAccessOnDeath' is enabled."
+		));
+		configMetaData.put("backupsCanOnlyBeLoadedOnce", Arrays.asList(
+			"Whether a backup is deleted once it has been loaded, so it can't be loaded again."
 		));
 
 		DuskConfig.init(Reference.NAME, Reference.MOD_ID, ConfigHandler.class);
