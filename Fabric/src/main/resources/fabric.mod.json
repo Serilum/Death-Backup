@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "deathbackup",
-  "version": "4.0",
+  "version": "5.0",
 
   "name": "Death Backup",
   "description": "Creates a backup of an inventory right before a player death, which can be loaded via a command.",
@@ -17,13 +17,14 @@
 
   "environment": "*",
   "entrypoints": { "main": [ "com.serilum.deathbackup.ModFabric" ], "modmenu": [ "com.serilum.deathbackup.fabric.config.IntegrateModMenu" ] },
+  "mixins": [ "deathbackup.mixins.json" ],
 
   "depends": {
     "fabricloader": ">=0.15.0",
     "fabric": "*",
     "minecraft": ">=1.21",
     "java": ">=21",
-    "collective": ">=8.95"
+    "collective": ">=9.2"
   },
 
   "custom": {
@@ -44,6 +45,7 @@
 	  " aternosorg",
 	  " Cherriesaurus",
 	  " Linda Jansen",
+	  " losivart",
 	  " MWS",
 	  " Tyler Behl"
   ]
