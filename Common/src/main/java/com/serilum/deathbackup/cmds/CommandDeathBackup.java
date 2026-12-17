@@ -79,6 +79,28 @@ public class CommandDeathBackup {
 			.executes((command) -> {
 				return CommandConfirmFunctions.confirm(command);
 			})))))
+			.then(Commands.literal("loadxp")
+			.then(Commands.argument("backup_index", IntegerArgumentType.integer())
+			.executes((command) -> {
+				ServerPlayer player = getSourcePlayer(command.getSource());
+				if (player == null) {
+					return 0;
+				}
+
+				return askToLoadExperience(command, player);
+			})
+			.then(Commands.literal("confirm")
+			.executes((command) -> {
+				return CommandConfirmFunctions.confirm(command);
+			}))
+			.then(Commands.argument("player", EntityArgument.player())
+			.executes((command) -> {
+				return askToLoadExperience(command, EntityArgument.getPlayer(command, "player"));
+			})
+			.then(Commands.literal("confirm")
+			.executes((command) -> {
+				return CommandConfirmFunctions.confirm(command);
+			})))))
 			.then(Commands.literal("view")
 			.then(Commands.argument("backup_index", IntegerArgumentType.integer())
 			.executes((command) -> {
@@ -105,6 +127,7 @@ public class CommandDeathBackup {
 		MessageFunctions.sendCommandUsageHeader(source, Reference.NAME);
 		MessageFunctions.sendCommandUsageLine(source, "deathbackup list [player]", "collective.deathbackup.message.usagelist");
 		MessageFunctions.sendCommandUsageLine(source, "deathbackup load <index> [player]", "collective.deathbackup.message.usageload");
+		MessageFunctions.sendCommandUsageLine(source, "deathbackup loadxp <index> [player]", "collective.deathbackup.message.usageloadxp");
 		MessageFunctions.sendCommandUsageLine(source, "deathbackup view <index> [player]", "collective.deathbackup.message.usageview");
 	}
 
@@ -224,6 +247,11 @@ public class CommandDeathBackup {
 
 		String beforeLoadBackupName = Util.backupInventoryBeforeLoad(server, player);
 		Util.setPlayerGearFromBackupString(player, gearString);
+		Util.loadExperienceFromBackupString(player, gearString, Util.shouldAddExperience(backupName));
+		if (!Util.isBackupBeforeLoad(backupName)) {
+			Util.undoDeath(server, player, backupName, gearString);
+		}
+
 		if (ConfigHandler.backupsCanOnlyBeLoadedOnce) {
 			Util.deleteBackup(server, playerName, backupName);
 		}
@@ -235,6 +263,42 @@ public class CommandDeathBackup {
 		else {
 			MessageFunctions.sendTranslatableMessage(source, "collective.deathbackup.message.successfullyloadeddeathof", ChatFormatting.DARK_GREEN, readableDate, playerName);
 			MessageFunctions.sendTranslatableMessage(player, "collective.deathbackup.message.backuploadedforyou", ChatFormatting.DARK_GREEN, readableDate);
+		}
+
+		if (!beforeLoadBackupName.isEmpty()) {
+			MessageFunctions.sendTranslatableMessage(source, "collective.deathbackup.message.undoload", ChatFormatting.GRAY, getLoadCommand(source, player, 0));
+		}
+	}
+
+	private static int askToLoadExperience(CommandContext<CommandSourceStack> command, ServerPlayer player) {
+		CommandSourceStack source = command.getSource();
+		String backupName = getBackupName(command, player);
+		if (backupName == null) {
+			return 0;
+		}
+
+		String backupString = Util.getGearStringFromFile(source.getServer(), player.getName().getString(), backupName);
+		if (!Util.hasBackupExperience(backupString)) {
+			MessageFunctions.sendTranslatableMessage(source, "collective.deathbackup.message.noexperience", ChatFormatting.RED, Util.getReadableBackupDate(backupName));
+			return 0;
+		}
+
+		MutableComponent loadExperienceWarning = MessageFunctions.getTranslatableMessageComponent(source, "collective.deathbackup.message.loadexperiencewarning", Util.getReadableBackupDate(backupName), player.getName().getString()).withStyle(ChatFormatting.YELLOW);
+		return CommandConfirmFunctions.askToConfirm(command, loadExperienceWarning, () -> loadExperience(source, player, backupName, backupString));
+	}
+
+	private static void loadExperience(CommandSourceStack source, ServerPlayer player, String backupName, String backupString) {
+		MinecraftServer server = source.getServer();
+		String beforeLoadBackupName = Util.backupInventoryBeforeLoad(server, player);
+		Util.loadExperienceFromBackupString(player, backupString, Util.shouldAddExperience(backupName));
+
+		String readableDate = Util.getReadableBackupDate(backupName);
+		if (isSourcePlayer(source, player)) {
+			MessageFunctions.sendTranslatableMessage(source, "collective.deathbackup.message.successfullyloadedexperience", ChatFormatting.DARK_GREEN, readableDate);
+		}
+		else {
+			MessageFunctions.sendTranslatableMessage(source, "collective.deathbackup.message.successfullyloadedexperienceof", ChatFormatting.DARK_GREEN, readableDate, player.getName().getString());
+			MessageFunctions.sendTranslatableMessage(player, "collective.deathbackup.message.experienceloadedforyou", ChatFormatting.DARK_GREEN, readableDate);
 		}
 
 		if (!beforeLoadBackupName.isEmpty()) {
