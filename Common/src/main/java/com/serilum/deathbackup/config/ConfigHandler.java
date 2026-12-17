@@ -13,6 +13,9 @@ public class ConfigHandler extends DuskConfig {
 	@Entry public static boolean sendBackupReminderMessageToThoseWithAccessOnDeath = true;
 	@Entry public static String backupReminderMessage = "A backup of your inventory before your death has been created and can be loaded with '/deathbackup load 0'.";
 	@Entry public static boolean backupsCanOnlyBeLoadedOnce = false;
+	@Entry public static boolean loadingAddsExperience = false;
+	@Entry public static boolean loadingBackupsUndoesTheDeathStatistic = false;
+	@Entry public static boolean loadingBackupsRemovesDroppedItems = true;
 
 	public static void initConfig() {
 		configMetaData.put("sendBackupReminderMessageToThoseWithAccessOnDeath", Arrays.asList(
@@ -23,6 +26,15 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("backupsCanOnlyBeLoadedOnce", Arrays.asList(
 			"Whether a backup is deleted once it has been loaded, so it can't be loaded again."
+		));
+		configMetaData.put("loadingAddsExperience", Arrays.asList(
+			"Whether loading a backup adds its experience to the player's current experience, instead of replacing it."
+		));
+		configMetaData.put("loadingBackupsUndoesTheDeathStatistic", Arrays.asList(
+			"Whether loading a death backup lowers the player's death statistic and death count scoreboards by 1."
+		));
+		configMetaData.put("loadingBackupsRemovesDroppedItems", Arrays.asList(
+			"Whether loading a death backup removes the items and experience orbs that death dropped."
 		));
 
 		DuskConfig.init(Reference.NAME, Reference.MOD_ID, ConfigHandler.class);
