@@ -4,6 +4,8 @@
   "package": "com.serilum.deathbackup.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "LivingEntityMixin",
+    "ServerLevelMixin"
   ],
   "client": [
   ],
